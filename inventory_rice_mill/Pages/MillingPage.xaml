@@ -1,0 +1,363 @@
+<Page x:Class="inventory_rice_mill.Pages.MillingPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:sys="clr-namespace:System;assembly=mscorlib"
+      Title="MillingPage"
+      MinHeight="600" MinWidth="1000">
+
+    <Border Background="{StaticResource LightBackground}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="16">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <!-- Header Section -->
+                    <Border Style="{StaticResource ModernCardStyle}" Margin="0,0,0,24">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                <TextBlock Text="⚙️" FontSize="24" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Milling Process Management" 
+                                               Style="{StaticResource SectionHeaderStyle}" 
+                                               Margin="0,0,0,4"/>
+                                    <TextBlock Text="Record and track rice milling operations and production data" 
+                                               Style="{StaticResource BodyTextStyle}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Milling Form -->
+                    <Border Style="{StaticResource ModernCardStyle}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,24">
+                                <TextBlock Text="📝" FontSize="20" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="Milling Process Form" 
+                                           Style="{StaticResource SubsectionHeaderStyle}" 
+                                           Margin="0"/>
+                            </StackPanel>
+
+                            <!-- Batch Selection with Search -->
+                            <StackPanel Margin="0,0,0,20" HorizontalAlignment="Stretch">
+                                <TextBlock Text="Select Ready to Mill Batch" 
+                                           FontFamily="{StaticResource PrimaryFont}"
+                                           FontSize="13" FontWeight="SemiBold" 
+                                           Foreground="{StaticResource TextDark}" 
+                                           Margin="0,0,0,6"/>
+
+                                <!-- Side-by-side: Search + Batch Dropdown -->
+                                <Grid Margin="0,0,0,8"
+                                      HorizontalAlignment="Left"
+                                      MaxWidth="800">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="320"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Search panel -->
+                                    <StackPanel Grid.Column="0" HorizontalAlignment="Stretch" Margin="0,0,12,0">
+                                        <TextBlock Text="Search batches by Supplier or Variety:" 
+                                                   FontFamily="{StaticResource PrimaryFont}"
+                                                   FontSize="11" FontWeight="Normal" 
+                                                   Foreground="{StaticResource TextSecondary}"
+                                                   Margin="0,0,0,4"/>
+                                        <TextBox x:Name="BatchSearchBox" 
+                                                 Height="32"
+                                                 HorizontalAlignment="Left"
+                                                 Width="450"
+                                                 MaxWidth="450"
+                                                 Background="White"
+                                                 BorderBrush="#CCCCCC"
+                                                 BorderThickness="1"
+                                                 Padding="8,6"
+                                                 FontSize="14"
+                                                 TextChanged="BatchSearchBox_TextChanged"
+                                                 ToolTip="Type supplier name or variety to filter batches"/>
+                                        <TextBlock Text="Examples: Dinorado, Supplier 1, Jasmine, Rc 222..." 
+                                                   FontFamily="{StaticResource PrimaryFont}"
+                                                   FontSize="9" FontWeight="Normal" 
+                                                   Foreground="{StaticResource TextSecondary}"
+                                                   Margin="0,2,0,0"
+                                                   FontStyle="Italic"/>
+                                        <TextBlock x:Name="SearchResultsText" 
+                                                   FontFamily="{StaticResource PrimaryFont}"
+                                                   FontSize="10" FontWeight="Normal" 
+                                                   Foreground="{StaticResource TextSecondary}"
+                                                   Margin="0,2,0,0"
+                                                   Visibility="Collapsed"/>
+                                    </StackPanel>
+
+                                    <!-- Combo panel -->
+                                    <StackPanel Grid.Column="1" HorizontalAlignment="Stretch" Margin="20,0,0,0">
+                                        <TextBlock Text="Batch" 
+                                                   FontFamily="{StaticResource PrimaryFont}"
+                                                   FontSize="11" FontWeight="Normal" 
+                                                   Foreground="{StaticResource TextSecondary}"
+                                                   Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="PaddyBatchComboBox" 
+                                                  Style="{StaticResource ModernComboBoxStyle}"
+                                                  DisplayMemberPath="Display" 
+                                                  SelectedValuePath="ID" 
+                                                  Height="40"
+                                                  HorizontalAlignment="Stretch"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+
+                            <!-- Milling Date -->
+                            <StackPanel Margin="0,0,0,20" HorizontalAlignment="Left">
+                                <TextBlock Text="Milling Date" 
+                                           FontFamily="{StaticResource PrimaryFont}"
+                                           FontSize="13" FontWeight="SemiBold" 
+                                           Foreground="{StaticResource TextDark}" 
+                                           Margin="0,0,0,6"/>
+                                <DatePicker x:Name="MillingDatePicker" 
+                                            Height="40" 
+                                            Width="220"
+                                            FontFamily="{StaticResource PrimaryFont}"
+                                            FontSize="14"
+                                            HorizontalAlignment="Left"/>
+                            </StackPanel>
+
+                            <!-- Quantity and Weight Section -->
+                            <Grid Margin="0,0,0,20">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="340"/>
+                                    <ColumnDefinition Width="300"/>
+                                    <ColumnDefinition Width="280"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Quantity -->
+                                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,0">
+                                    <TextBlock Text="Quantity (sacks) of Palay Milled" 
+                                               FontFamily="{StaticResource PrimaryFont}"
+                                               FontSize="13" FontWeight="SemiBold" 
+                                               Foreground="{StaticResource TextDark}" 
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,6"/>
+                                    <TextBox x:Name="QuantityTextBox" 
+                                             Style="{StaticResource ModernInputStyle}"
+                                             Height="40"
+                                             Width="180"
+                                             HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <!-- Input Weight -->
+                                <StackPanel Grid.Row="0" Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="Input Weight (kg)" 
+                                               FontFamily="{StaticResource PrimaryFont}"
+                                               FontSize="13" FontWeight="SemiBold" 
+                                               Foreground="{StaticResource TextDark}" 
+                                               Margin="0,0,0,6"/>
+                                    <TextBox x:Name="InputWeightTextBox" 
+                                             Style="{StaticResource ModernInputStyle}"
+                                             Height="40"
+                                             Width="180"
+                                             HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <!-- Rice Sack Name/Brand -->
+                                <StackPanel Grid.Row="0" Grid.Column="2" Margin="8,0,0,0">
+                                    <TextBlock Text="Rice Sack Name/Brand" 
+                                               FontFamily="{StaticResource PrimaryFont}"
+                                               FontSize="13" FontWeight="SemiBold" 
+                                               Foreground="{StaticResource TextDark}" 
+                                               Margin="0,0,0,6"/>
+                                    <TextBox x:Name="RiceSackNameTextBox" 
+                                             Style="{StaticResource ModernInputStyle}"
+                                             Height="40"
+                                             Width="180"
+                                             HorizontalAlignment="Left"
+                                             TextChanged="RiceSackNameTextBox_TextChanged"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Results (Output) -->
+                            <Border Background="#FFF7F7F7"
+                                    BorderBrush="{StaticResource BorderLight}"
+                                    BorderThickness="1"
+                                    CornerRadius="12"
+                                    Padding="16"
+                                    Margin="0,0,0,16">
+                                <StackPanel>
+                                    <TextBlock Text="Results"
+                                               FontFamily="{StaticResource PrimaryFont}"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextDark}"
+                                               Margin="0,0,0,12"/>
+
+                                    <!-- First row: sacks produced, weight/sack, rice brand -->
+                                    <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="340"/>
+                                    <ColumnDefinition Width="300"/>
+                                    <ColumnDefinition Width="280"/>
+                                </Grid.ColumnDefinitions>
+                                <!-- Number of Rice Sacks Produced -->
+                                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                    <TextBlock Text="Number of Rice Sacks Produced" 
+                                               FontFamily="{StaticResource PrimaryFont}"
+                                               FontSize="13" FontWeight="SemiBold" 
+                                               Foreground="{StaticResource TextDark}" 
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,6"/>
+                                    <TextBox x:Name="RiceSacksProducedTextBox" 
+                                             Style="{StaticResource ModernInputStyle}"
+                                             Height="40"
+                                             Width="180"
+                                             HorizontalAlignment="Left"/>
+                                </StackPanel>
+                                <!-- Weight per Sack ComboBox -->
+                                <StackPanel Grid.Column="1" Margin="8,0,8,0">
+                                    <TextBlock Text="Weight per Sack (kg)" 
+                                               FontFamily="{StaticResource PrimaryFont}"
+                                               FontSize="13" FontWeight="SemiBold" 
+                                               Foreground="{StaticResource TextDark}" 
+                                               Margin="0,0,0,6"/>
+                                    <ComboBox x:Name="WeightPerSackComboBox" 
+                                              Style="{StaticResource ModernComboBoxStyle}"
+                                              Height="40"
+                                              Width="180"
+                                              HorizontalAlignment="Left">
+                                        <ComboBoxItem Content="5"/>
+                                        <ComboBoxItem Content="10"/>
+                                        <ComboBoxItem Content="15"/>
+                                        <ComboBoxItem Content="25"/>
+                                        <ComboBoxItem Content="50"/>
+                                        <ComboBoxItem Content="Custom..."/>
+                                    </ComboBox>
+                                    <TextBox x:Name="CustomWeightPerSackTextBox" 
+                                             Style="{StaticResource ModernInputStyle}"
+                                             Height="40"
+                                             Margin="0,8,0,0"
+                                             Width="180"
+                                             HorizontalAlignment="Left"
+                                             Visibility="Collapsed"/>
+                                </StackPanel>
+                                <!-- Grain Length -->
+                                <StackPanel Grid.Column="2" Margin="8,0,0,0">
+                                    <TextBlock Text="Grain Length" 
+                                               FontFamily="{StaticResource PrimaryFont}"
+                                               FontSize="13" FontWeight="SemiBold" 
+                                               Foreground="{StaticResource TextDark}" 
+                                               Margin="0,0,0,6"/>
+                                    <ComboBox x:Name="GrainLengthComboBox" 
+                                              Style="{StaticResource ModernComboBoxStyle}"
+                                              Height="40"
+                                              Width="180"
+                                              HorizontalAlignment="Left">
+                                        <ComboBoxItem Content="Short"/>
+                                        <ComboBoxItem Content="Medium"/>
+                                        <ComboBoxItem Content="Long"/>
+                                    </ComboBox>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Second row: Filler + Total Output + Recovery -->
+                            <Grid Margin="0,0,0,8" HorizontalAlignment="Stretch">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="340"/>
+                                    <ColumnDefinition Width="300"/>
+                                    <ColumnDefinition Width="280"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Filler (Loose Rice) -->
+                                <StackPanel Grid.Column="0" Margin="0,0,8,0" HorizontalAlignment="Left">
+                                    <TextBlock Text="Filler (Loose Rice, kg)" 
+                                               FontFamily="{StaticResource PrimaryFont}"
+                                               FontSize="13" FontWeight="SemiBold" 
+                                               Foreground="{StaticResource TextDark}" 
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,6"/>
+                                    <TextBox x:Name="LooseRiceKgTextBox" 
+                                             Style="{StaticResource ModernInputStyle}"
+                                             Height="40"
+                                             Width="180"
+                                             HorizontalAlignment="Left"/>
+                                </StackPanel>
+
+                                <!-- Total Output Weight -->
+                                <StackPanel Grid.Column="1" Margin="8,0,8,0" HorizontalAlignment="Left">
+                                    <TextBlock Text="Total Output Weight (kg)"
+                                               FontFamily="{StaticResource PrimaryFont}"
+                                               FontSize="13" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextDark}"
+                                               Margin="0,0,0,6"/>
+                                    <TextBox x:Name="TotalOutputWeightTextBox"
+                                             Style="{StaticResource ModernInputStyle}"
+                                             Height="40"
+                                             Width="180"
+                                             HorizontalAlignment="Left"
+                                             IsReadOnly="True"
+                                             Background="#E8F5E9"
+                                             Foreground="#1B5E20"
+                                             FontWeight="SemiBold"/>
+                                </StackPanel>
+
+                                <!-- Milling Recovery -->
+                                <StackPanel Grid.Column="2" Margin="8,0,0,0" HorizontalAlignment="Left">
+                                    <TextBlock Text="Milling Recovery (%)"
+                                               FontFamily="{StaticResource PrimaryFont}"
+                                               FontSize="13" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextDark}"
+                                               Margin="0,0,0,6"/>
+                                    <TextBox x:Name="MillingRecoveryTextBox"
+                                             Style="{StaticResource ModernInputStyle}"
+                                             Height="40"
+                                             Width="180"
+                                             HorizontalAlignment="Left"
+                                             IsReadOnly="True"
+                                             Background="#E8F5E9"
+                                             Foreground="#1B5E20"
+                                             FontWeight="SemiBold"/>
+                                </StackPanel>
+
+                            </Grid>
+
+                            <!-- Submit and error in a separate row -->
+                            <StackPanel Margin="0,8,0,0" HorizontalAlignment="Right">
+                                <Button x:Name="RecordMillingButton"
+                                        Content="Record Milling"
+                                        Style="{StaticResource PrimaryButtonStyle}"
+                                        Width="200" Height="44"
+                                        FontSize="16" FontWeight="SemiBold"
+                                        Click="RecordMilling_Click"
+                                        HorizontalAlignment="Right"/>
+                                <TextBlock x:Name="SubmitErrorText"
+                                           Foreground="{StaticResource ErrorRed}"
+                                           FontWeight="Bold"
+                                           FontSize="14"
+                                           Visibility="Collapsed"
+                                           Margin="0,8,0,0"
+                                           HorizontalAlignment="Right"/>
+                            </StackPanel>
+
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Notes -->
+                            <StackPanel Margin="0,0,0,20">
+                                <TextBlock Text="Notes (optional)" 
+                                           FontFamily="{StaticResource PrimaryFont}"
+                                           FontSize="13" FontWeight="SemiBold" 
+                                           Foreground="{StaticResource TextDark}" 
+                                           Margin="0,0,0,6"/>
+                                <TextBox x:Name="NotesTextBox" 
+                                         Style="{StaticResource ModernInputStyle}"
+                                         Height="60" 
+                                         TextWrapping="Wrap" 
+                                         AcceptsReturn="True"
+                                         VerticalScrollBarVisibility="Auto"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Border>
+</Page>

@@ -1,0 +1,21 @@
+<Window x:Class="inventory_rice_mill.Pages.Input.QRWebcamScanner"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Scan QR Code" Height="520" Width="640" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Image x:Name="WebcamImage" Stretch="Uniform"/>
+        <StackPanel VerticalAlignment="Bottom" Margin="20,0,20,20">
+            <TextBlock x:Name="StatusText" HorizontalAlignment="Center" FontSize="16" Foreground="Green" Margin="0,0,0,10" TextWrapping="Wrap" TextAlignment="Center"/>
+            <CheckBox x:Name="ContinuousScanCheckBox" 
+                      Content="Keep scanner open for multiple scans" 
+                      HorizontalAlignment="Center" 
+                      Margin="0,0,0,10"
+                      IsChecked="False"
+                      FontSize="13"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Done" Width="80" Height="30" Margin="0,0,10,0" Click="Done_Click"/>
+                <Button Content="Cancel" Width="80" Height="30" Click="Cancel_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window> 

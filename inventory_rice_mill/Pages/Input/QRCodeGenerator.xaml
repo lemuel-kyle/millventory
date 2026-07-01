@@ -1,0 +1,10 @@
+﻿<Window x:Class="inventory_rice_mill.Pages.Input.QRCodeGenerator"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="QRCodeGenerator" Height="600" Width="600" Topmost="True">
+    <Grid>
+        <Image x:Name="QRCodeImage" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,40,0,0" Height="250" Width="250"/>
+        <StackPanel x:Name="InfoPanel" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,320,0,60" Width="400"/>
+        <Button Content="Download Image" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,30" Click="DownloadImageButton_Click"/>
+    </Grid>
+</Window>

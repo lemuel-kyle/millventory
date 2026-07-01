@@ -1,0 +1,405 @@
+<Page x:Class="inventory_rice_mill.Pages.Analytics.SalesAnalyticsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+      Title="Sales Analytics"
+      MinHeight="600" MinWidth="1000">
+    <Border Style="{StaticResource PageContentContainer}" Background="{StaticResource LightBackground}">
+        <Grid>
+            <!-- Main Content -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Header Section -->
+                <Border Style="{StaticResource ModernCardStyle}" Margin="0,0,0,24">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                    <TextBlock Text="💹" FontSize="24" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Sales Analytics" Style="{StaticResource SectionHeaderStyle}" FontSize="24"/>
+                                </StackPanel>
+                                <TextBlock Text="Analyze sales trends, top-selling varieties, and profitability to guide business decisions." Style="{StaticResource BodyTextStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="Year Filter:" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold"/>
+                                <ComboBox x:Name="YearFilterComboBox" Width="120" Height="32" SelectionChanged="YearFilterComboBox_SelectionChanged"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Summary Row -->
+                <Grid Margin="0,0,0,24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- Total Sales Card -->
+                    <Border Grid.Column="0" Style="{StaticResource ModernCardStyle}" Margin="0,0,12,0">
+                        <StackPanel>
+                            <TextBlock Text="📊" FontSize="20" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="TotalSalesLabel" Text="Total Sales (This Year)" Style="{StaticResource SubsectionHeaderStyle}" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="TotalSalesValue" Text="₱0" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryGreen}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Gross Profit Card -->
+                    <Border Grid.Column="1" Style="{StaticResource ModernCardStyle}" Margin="6,0,6,0">
+                        <StackPanel>
+                            <TextBlock Text="💰" FontSize="20" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="GrossProfitLabel" Text="Gross Profit (This Year)" Style="{StaticResource SubsectionHeaderStyle}" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="GrossProfitValue" Text="₱0" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryGreen}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Profit Margin Card -->
+                    <Border Grid.Column="2" Style="{StaticResource ModernCardStyle}" Margin="6,0,6,0">
+                        <StackPanel>
+                            <TextBlock Text="📈" FontSize="20" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="ProfitMarginLabel" Text="Profit Margin (This Year)" Style="{StaticResource SubsectionHeaderStyle}" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="ProfitMarginValue" Text="0%" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryGreen}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Top Variety Card -->
+                    <Border Grid.Column="3" Style="{StaticResource ModernCardStyle}" Margin="12,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="🥇" FontSize="20" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="TopVarietyLabel" Text="Top Variety (This Year)" Style="{StaticResource SubsectionHeaderStyle}" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="TopVarietyValue" Text="—" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource PrimaryGreen}" HorizontalAlignment="Center" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+
+                
+                <!-- Quick Actions Section -->
+                <Border Style="{StaticResource ModernCardStyle}" Margin="0,0,0,24" Background="#F8F9FA" BorderBrush="#E9ECEF" BorderThickness="1">
+                    <StackPanel Margin="16">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="⚡" FontSize="20" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <TextBlock Text="Quick Actions" Style="{StaticResource SubsectionHeaderStyle}" Foreground="#495057"/>
+                        </StackPanel>
+                        
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <!-- Variety Profitability Button -->
+                            <Border Grid.Column="0" Margin="0,0,8,0" Background="#E8F5E8" BorderBrush="#4CAF50" BorderThickness="1" CornerRadius="8">
+                                <StackPanel Margin="16">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="🎯" FontSize="16" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBlock Text="Brand Profitability" Style="{StaticResource SubsectionHeaderStyle}" Foreground="#2E7D32" FontSize="14"/>
+                                    </StackPanel>
+                                    <TextBlock Text="Analyze which rice brands are most profitable" 
+                                               Style="{StaticResource BodyTextStyle}" 
+                                               Foreground="#388E3C" 
+                                               FontSize="12"
+                                               Margin="0,0,0,12"/>
+                                    <Button x:Name="VarietyProfitabilityButton" 
+                                            Content="📊 Show Analysis" 
+                                            Background="#4CAF50"
+                                            Foreground="White"
+                                            HorizontalAlignment="Left"
+                                            Padding="12,6"
+                                            FontSize="12"
+                                            FontWeight="SemiBold"
+                                            BorderThickness="0"
+                                            Cursor="Hand"
+                                            Click="VarietyProfitabilityButton_Click"/>
+                                </StackPanel>
+                            </Border>
+                            
+                            <!-- COGS Status Button -->
+                            <Border Grid.Column="1" Margin="8,0,8,0" Background="#E3F2FD" BorderBrush="#2196F3" BorderThickness="1" CornerRadius="8">
+                                <StackPanel Margin="16">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="📊" FontSize="16" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBlock Text="COGS Status" Style="{StaticResource SubsectionHeaderStyle}" Foreground="#1565C0" FontSize="14"/>
+                                    </StackPanel>
+                                    <TextBlock Text="Check current COGS calculation status" 
+                                               Style="{StaticResource BodyTextStyle}" 
+                                               Foreground="#1976D2" 
+                                               FontSize="12"
+                                               Margin="0,0,0,12"/>
+                                    <Button x:Name="CogsStatusButton" 
+                                            Content="🔍 Check Status" 
+                                            Background="#2196F3"
+                                            Foreground="White"
+                                            HorizontalAlignment="Left"
+                                            Padding="12,6"
+                                            FontSize="12"
+                                            FontWeight="SemiBold"
+                                            BorderThickness="0"
+                                            Cursor="Hand"
+                                            Click="CogsStatusButton_Click"/>
+                                </StackPanel>
+                            </Border>
+                            
+                            <!-- Refresh Data Button -->
+                            <Border Grid.Column="2" Margin="8,0,0,0" Background="#FFF3E0" BorderBrush="#FF9800" BorderThickness="1" CornerRadius="8">
+                                <StackPanel Margin="16">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="🔄" FontSize="16" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBlock Text="Refresh Data" Style="{StaticResource SubsectionHeaderStyle}" Foreground="#E65100" FontSize="14"/>
+                                    </StackPanel>
+                                    <TextBlock Text="Refresh all charts and data" 
+                                               Style="{StaticResource BodyTextStyle}" 
+                                               Foreground="#F57C00" 
+                                               FontSize="12"
+                                               Margin="0,0,0,12"/>
+                                    <Button x:Name="RefreshDataButton" 
+                                            Content="🔄 Refresh" 
+                                            Background="#FF9800"
+                                            Foreground="White"
+                                            HorizontalAlignment="Left"
+                                            Padding="12,6"
+                                            FontSize="12"
+                                            FontWeight="SemiBold"
+                                            BorderThickness="0"
+                                            Cursor="Hand"
+                                            Click="RefreshDataButton_Click"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Analytics Tabs -->
+                <TabControl x:Name="AnalyticsTabControl" Margin="0,8,0,0">
+                    <!-- Sales by Period Tab (Bar Chart) -->
+                    <TabItem Header="📊 Sales by Period">
+                        <Border Style="{StaticResource ModernCardStyle}" Margin="0,16,0,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                    <TextBlock Text="📅" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Sales by Period" Style="{StaticResource SubsectionHeaderStyle}"/>
+                                    <ComboBox x:Name="SalesPeriodFilterComboBox" Width="140" Margin="16,0,0,0" SelectedIndex="0">
+                                        <ComboBoxItem Content="Last 7 Days"/>
+                                        <ComboBoxItem Content="Monthly"/>
+                                    </ComboBox>
+                                </StackPanel>
+                                <Border Background="#FAFAFA" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="8">
+                                    <lvc:CartesianChart x:Name="SalesBarChart" Height="300" Margin="0,4,0,4"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </TabItem>
+
+                    <!-- Sales Trends Tab (Line Chart) -->
+                    <TabItem Header="📈 Sales Trends (Line)">
+                        <Border Style="{StaticResource ModernCardStyle}" Margin="0,16,0,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                    <TextBlock Text="📈" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Sales Trend" Style="{StaticResource SubsectionHeaderStyle}"/>
+                                    <ComboBox x:Name="SalesTrendFilterComboBox" Width="140" Margin="16,0,0,0" SelectedIndex="1">
+                                        <ComboBoxItem Content="Last 7 Days"/>
+                                        <ComboBoxItem Content="Monthly"/>
+                                    </ComboBox>
+                                </StackPanel>
+                                <Border Background="#FAFAFA" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="8">
+                                    <lvc:CartesianChart x:Name="SalesTrendChart" Height="300" Margin="0,4,0,4"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </TabItem>
+
+                    <!-- Profitability Analysis Tab -->
+                    <TabItem Header="💰 Profitability">
+                        <Border Style="{StaticResource ModernCardStyle}" Margin="0,16,0,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                    <TextBlock Text="💵" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Profitability Analysis" Style="{StaticResource SubsectionHeaderStyle}"/>
+                                    <ComboBox x:Name="ProfitabilityFilterComboBox" Width="140" Margin="16,0,0,0" SelectedIndex="0">
+                                        <ComboBoxItem Content="Monthly"/>
+                                    </ComboBox>
+                                </StackPanel>
+                                <Border Background="#FAFAFA" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="8">
+                                    <lvc:CartesianChart x:Name="ProfitabilityChart" Height="300" Margin="0,4,0,4"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </TabItem>
+
+                    <!-- Top Varieties Tab -->
+                    <TabItem Header="🥇 Top Varieties">
+                        <Border Style="{StaticResource ModernCardStyle}" Margin="0,16,0,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                    <TextBlock Text="🏆" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock x:Name="TopVarietiesLabel" Text="Top-Selling Varieties" Style="{StaticResource SubsectionHeaderStyle}"/>
+                                </StackPanel>
+                                <Border Background="#FAFAFA" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="8">
+                                    <lvc:PieChart x:Name="TopSellingPieChart" Height="300" Margin="0,4,0,4" LegendLocation="Right"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </TabItem>
+                </TabControl>
+            </StackPanel>
+            </ScrollViewer>
+            
+            <!-- Variety Profitability Modal Window -->
+            <Border x:Name="VarietyProfitabilityModal" 
+                Visibility="Collapsed"
+                Background="#80000000" 
+                HorizontalAlignment="Stretch" 
+                VerticalAlignment="Stretch"
+                Panel.ZIndex="1000">
+            <Border Background="White" 
+                    CornerRadius="8" 
+                    Padding="20"
+                    MinWidth="800"
+                    MinHeight="600"
+                    MaxWidth="1200"
+                    MaxHeight="800"
+                    HorizontalAlignment="Center" 
+                    VerticalAlignment="Center">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Header -->
+                    <Grid Grid.Row="0" Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Brand Profitability Analysis" 
+                                       FontSize="24" 
+                                       FontWeight="Bold" 
+                                       Foreground="#2E7D32"/>
+                            <TextBlock x:Name="VarietyProfitabilitySubtitle" 
+                                       Text="This Year Analysis" 
+                                       FontSize="14" 
+                                       Foreground="#666666" 
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+                        
+                        <Button Grid.Column="1" 
+                                Content="✕" 
+                                Width="30" 
+                                Height="30" 
+                                FontSize="16" 
+                                FontWeight="Bold"
+                                Background="#F44336" 
+                                Foreground="White" 
+                                BorderThickness="0"
+                                Click="CloseVarietyProfitabilityModal_Click"/>
+                    </Grid>
+                    
+                    <!-- Data Grid -->
+                    <Border Grid.Row="1" 
+                            BorderBrush="#E0E0E0" 
+                            BorderThickness="1" 
+                            CornerRadius="4">
+                        <DataGrid x:Name="VarietyProfitabilityDataGrid" 
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  CanUserReorderColumns="False"
+                                  CanUserResizeColumns="True"
+                                  CanUserSortColumns="True"
+                                  GridLinesVisibility="Horizontal"
+                                  HeadersVisibility="Column"
+                                  AlternatingRowBackground="#F8F9FA"
+                                  RowHeaderWidth="0"
+                                  Background="White">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Variety" 
+                                                    Binding="{Binding Variant}" 
+                                                    Width="*" 
+                                                    MinWidth="120"/>
+                                <DataGridTextColumn Header="Sales" 
+                                                    Binding="{Binding TotalSales, StringFormat='₱{0:N0}'}" 
+                                                    Width="150"/>
+                                <DataGridTextColumn Header="COGS" 
+                                                    Binding="{Binding TotalCOGS, StringFormat='₱{0:N0}'}" 
+                                                    Width="150"/>
+                                <DataGridTextColumn Header="Profit" 
+                                                    Binding="{Binding GrossProfit, StringFormat='₱{0:N0}'}" 
+                                                    Width="150"/>
+                                <DataGridTextColumn Header="Margin" 
+                                                    Binding="{Binding ProfitMargin, StringFormat={}{0:N1}%}" 
+                                                    Width="100"/>
+                                <DataGridTextColumn Header="Performance" 
+                                                    Binding="{Binding PerformanceStars}" 
+                                                    Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
+                    
+                    <!-- Summary and Close Button -->
+                    <StackPanel Grid.Row="2" Margin="0,20,0,0">
+                        <!-- Summary -->
+                        <Border Background="#E8F5E8" 
+                                BorderBrush="#4CAF50" 
+                                BorderThickness="1" 
+                                CornerRadius="4" 
+                                Padding="16" 
+                                Margin="0,0,0,16">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                    <TextBlock Text="Total Sales" FontWeight="Bold" FontSize="12" Foreground="#2E7D32"/>
+                                    <TextBlock x:Name="VarietyTotalSales" Text="₱0" FontSize="16" FontWeight="Bold" Foreground="#2E7D32"/>
+                                </StackPanel>
+                                
+                                <StackPanel Grid.Column="1" Margin="0,0,16,0">
+                                    <TextBlock Text="Total COGS" FontWeight="Bold" FontSize="12" Foreground="#2E7D32"/>
+                                    <TextBlock x:Name="VarietyTotalCOGS" Text="₱0" FontSize="16" FontWeight="Bold" Foreground="#2E7D32"/>
+                                </StackPanel>
+                                
+                                <StackPanel Grid.Column="2" Margin="0,0,16,0">
+                                    <TextBlock Text="Total Profit" FontWeight="Bold" FontSize="12" Foreground="#2E7D32"/>
+                                    <TextBlock x:Name="VarietyTotalProfit" Text="₱0" FontSize="16" FontWeight="Bold" Foreground="#2E7D32"/>
+                                </StackPanel>
+                                
+                                <StackPanel Grid.Column="3">
+                                    <TextBlock Text="Avg Margin" FontWeight="Bold" FontSize="12" Foreground="#2E7D32"/>
+                                    <TextBlock x:Name="VarietyAvgMargin" Text="0%" FontSize="16" FontWeight="Bold" Foreground="#2E7D32"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        
+                        <!-- Close Button -->
+                        <Button Content="Close" 
+                                Width="100" 
+                                Height="40"
+                                Background="#4CAF50" 
+                                Foreground="White" 
+                                FontWeight="Bold"
+                                BorderThickness="0"
+                                HorizontalAlignment="Right"
+                                Click="CloseVarietyProfitabilityModal_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            </Border>
+        </Grid>
+    </Border>
+</Page> 

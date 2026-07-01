@@ -1,0 +1,118 @@
+<Window x:Class="inventory_rice_mill.SplashScreenWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Millventory" 
+        Height="400" Width="600" 
+        WindowStyle="None" 
+        WindowStartupLocation="CenterScreen"
+        AllowsTransparency="True" 
+        Background="Transparent"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <!-- Loading Animation -->
+        <Storyboard x:Key="LoadingAnimation" RepeatBehavior="Forever">
+            <DoubleAnimation Storyboard.TargetName="LoadingDot1" 
+                             Storyboard.TargetProperty="Opacity" 
+                             From="0.3" To="1" Duration="0:0:0.6" 
+                             BeginTime="0:0:0.0"/>
+            <DoubleAnimation Storyboard.TargetName="LoadingDot2" 
+                             Storyboard.TargetProperty="Opacity" 
+                             From="0.3" To="1" Duration="0:0:0.6" 
+                             BeginTime="0:0:0.2"/>
+            <DoubleAnimation Storyboard.TargetName="LoadingDot3" 
+                             Storyboard.TargetProperty="Opacity" 
+                             From="0.3" To="1" Duration="0:0:0.6" 
+                             BeginTime="0:0:0.4"/>
+        </Storyboard>
+    </Window.Resources>
+
+    <Border Background="{StaticResource PanelBackground}"
+            CornerRadius="20"
+            Effect="{StaticResource DropShadowHeavy}"
+            Margin="24">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Main Content -->
+            <StackPanel Grid.Row="1" HorizontalAlignment="Center" Margin="0,40,0,0">
+                <!-- Logo -->
+                <Border Width="120" Height="120" CornerRadius="24" 
+                        Background="{StaticResource PrimaryGreen}"
+                        Margin="0,0,0,24">
+                    <Image Source="Images/logo.jpg" Width="80" Height="80" 
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Border>
+
+                <!-- App Name -->
+                <TextBlock Text="Millventory" 
+                           FontFamily="{StaticResource HeadingFont}"
+                           FontSize="36" FontWeight="Bold" 
+                           Foreground="{StaticResource PrimaryGreen}" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,0,0,8"/>
+                
+                <!-- Tagline -->
+                <TextBlock Text="Rice Mill Inventory Management System" 
+                           FontFamily="{StaticResource PrimaryFont}"
+                           FontSize="16" 
+                           Foreground="{StaticResource TextSecondary}" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,0,0,32"/>
+            </StackPanel>
+
+            <!-- Loading Section -->
+            <StackPanel Grid.Row="2" HorizontalAlignment="Center" Margin="0,0,0,40">
+                <!-- Loading Text -->
+                <TextBlock x:Name="LoadingText" 
+                           Text="Initializing..." 
+                           FontFamily="{StaticResource PrimaryFont}"
+                           FontSize="14" 
+                           Foreground="{StaticResource TextSecondary}" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,0,0,16"/>
+                
+                <!-- Loading Dots -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Ellipse x:Name="LoadingDot1" 
+                             Width="8" Height="8" 
+                             Fill="{StaticResource PrimaryGreen}" 
+                             Opacity="0.3" 
+                             Margin="0,0,4,0"/>
+                    <Ellipse x:Name="LoadingDot2" 
+                             Width="8" Height="8" 
+                             Fill="{StaticResource PrimaryGreen}" 
+                             Opacity="0.3" 
+                             Margin="0,0,4,0"/>
+                    <Ellipse x:Name="LoadingDot3" 
+                             Width="8" Height="8" 
+                             Fill="{StaticResource PrimaryGreen}" 
+                             Opacity="0.3"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Progress Bar -->
+            <ProgressBar Grid.Row="3" 
+                         x:Name="LoadingProgressBar" 
+                         Height="4" 
+                         Margin="40,0,40,16"
+                         Background="{StaticResource BorderLight}"
+                         Foreground="{StaticResource PrimaryGreen}"
+                         IsIndeterminate="True"/>
+
+            <TextBlock Grid.Row="3"
+                       Text="Developed by Lemuel Kyle Raner"
+                       FontFamily="{StaticResource PrimaryFont}"
+                       FontSize="11"
+                       Foreground="{StaticResource TextSecondary}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Bottom"
+                       Margin="0,0,0,16"/>
+        </Grid>
+    </Border>
+</Window> 

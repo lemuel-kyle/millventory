@@ -1,0 +1,278 @@
+﻿<Page x:Class="inventory_rice_mill.Pages.PosNav"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:inventory_rice_mill.Pages"
+      Title="PosNav">
+
+    <Page.Resources>
+        <!-- Green button style -->
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#388E3C"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderBrush" Value="#2E7031"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,2"/>
+            <Setter Property="Margin" Value="4,2"/>
+            <Setter Property="MinWidth" Value="100"/>
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#43A047"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <!-- Red delete button style -->
+        <Style x:Key="DeleteButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="#D32F2F"/>
+            <Setter Property="BorderBrush" Value="#B71C1C"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E53935"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <!-- Add a style for invalid TextBoxes -->
+        <Style x:Key="InvalidTextBoxStyle" TargetType="TextBox">
+            <Setter Property="BorderBrush" Value="Red"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+    </Page.Resources>
+
+    <Border Style="{StaticResource PageContentContainer}" Background="{StaticResource LightBackground}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="400" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Column - Customer Details -->
+            <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                <!-- Header Section -->
+                <Border Style="{StaticResource ModernCardStyle}" Margin="0,0,0,16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <TextBlock Text="🛒" FontSize="24" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Point of Sale" 
+                                           Style="{StaticResource SectionHeaderStyle}" 
+                                           Margin="0,0,0,4"/>
+                                <TextBlock Text="Process sales transactions and orders" 
+                                           Style="{StaticResource BodyTextStyle}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Customer Details Card -->
+                <Border Style="{StaticResource ModernCardStyle}" Margin="0,0,0,16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                            <TextBlock Text="👤" FontSize="20" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Text="Customer Details" 
+                                       Style="{StaticResource SubsectionHeaderStyle}" 
+                                       Margin="0"/>
+                        </StackPanel>
+
+                        <!-- Customer Name -->
+                        <StackPanel Margin="0,0,0,16">
+                            <TextBlock Text="Name" 
+                                       FontFamily="{StaticResource PrimaryFont}"
+                                       FontSize="13" FontWeight="SemiBold" 
+                                       Foreground="{StaticResource TextDark}" 
+                                       Margin="0,0,0,6"/>
+                            <TextBox x:Name="txtName" 
+                                     Style="{StaticResource ModernInputStyle}"
+                                     Height="40"/>
+                        </StackPanel>
+
+                        <!-- Contact Number -->
+                        <StackPanel Margin="0,0,0,16">
+                            <TextBlock Text="Contact No" 
+                                       FontFamily="{StaticResource PrimaryFont}"
+                                       FontSize="13" FontWeight="SemiBold" 
+                                       Foreground="{StaticResource TextDark}" 
+                                       Margin="0,0,0,6"/>
+                            <TextBox x:Name="txtContactNo" 
+                                     Style="{StaticResource ModernInputStyle}"
+                                     Height="40"/>
+                        </StackPanel>
+
+                        <!-- Address -->
+                        <StackPanel Margin="0,0,0,0">
+                            <TextBlock Text="Address" 
+                                       FontFamily="{StaticResource PrimaryFont}"
+                                       FontSize="13" FontWeight="SemiBold" 
+                                       Foreground="{StaticResource TextDark}" 
+                                       Margin="0,0,0,6"/>
+                            <TextBox x:Name="txtAddress" 
+                                     Style="{StaticResource ModernInputStyle}"
+                                     Height="40"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Last Scanned Item -->
+                <Border Style="{StaticResource ModernCardStyle}" 
+                        Background="#E8F5E9" 
+                        BorderBrush="{StaticResource PrimaryGreen}">
+                    <StackPanel>
+                        <TextBlock x:Name="LastItem" 
+                                   Text="No Scanned Items Yet" 
+                                   FontSize="16" 
+                                   Foreground="{StaticResource PrimaryGreen}"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Right Column - Items List -->
+            <Border Grid.Column="1" Style="{StaticResource ModernCardStyle}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <TextBlock Text="📋" FontSize="20" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBlock Text="Items List" 
+                                   Style="{StaticResource SubsectionHeaderStyle}" 
+                                   Margin="0"/>
+                    </StackPanel>
+
+                    <!-- Items List -->
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                                  MinHeight="300" 
+                                  MaxHeight="500" 
+                                  Margin="0,0,0,20">
+                        <StackPanel x:Name="ItemList" Background="#F7F7F7">
+                            <!-- Header with rounded corners -->
+                            <Border CornerRadius="8" 
+                                    Background="{StaticResource PrimaryGreen}" 
+                                    Margin="0,0,0,8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" MinWidth="120" MaxWidth="160"/>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" MinWidth="100"/>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" MinWidth="100"/>
+                                        <ColumnDefinition Width="100" />
+                                    </Grid.ColumnDefinitions>
+                                    <!-- Column Headers -->
+                                    <TextBlock Text="Item" Grid.Column="0"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Center"
+                                               FontWeight="Bold"
+                                               FontSize="13"
+                                               Foreground="White"
+                                               Padding="8"/>
+                                    <TextBlock Text="Quantity" Grid.Column="1"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Center"
+                                               FontWeight="Bold"
+                                               FontSize="13"
+                                               Foreground="White"
+                                               Padding="8"/>
+                                    <TextBlock Text="Price" Grid.Column="2"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Center"
+                                               FontWeight="Bold"
+                                               FontSize="13"
+                                               Foreground="White"
+                                               Padding="8"/>
+                                    <TextBlock Text="Total Price" Grid.Column="3"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Center"
+                                               FontWeight="Bold"
+                                               FontSize="13"
+                                               Foreground="White"
+                                               Padding="8"/>
+                                    <TextBlock Text="Total Available" Grid.Column="4"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Center"
+                                               FontWeight="Bold"
+                                               FontSize="13"
+                                               Foreground="White"
+                                               Padding="8"/>
+                                    <TextBlock Text="Actions" Grid.Column="5"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Center"
+                                               FontWeight="Bold"
+                                               FontSize="13"
+                                               Foreground="White"
+                                               Padding="8"/>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Grand Total -->
+                    <TextBlock x:Name="GrandTotalTextBlock" 
+                               Text="Total Amount: ₱0.00" 
+                               FontSize="20" 
+                               FontWeight="Bold" 
+                               Foreground="{StaticResource PrimaryGreen}" 
+                               HorizontalAlignment="Right" 
+                               Margin="0,0,0,20"/>
+
+                    <!-- Action Buttons -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,16">
+                        <Button x:Name="ScanQRButton" 
+                                Content="📷 Scan QR Code" 
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Width="160" Height="40" 
+                                Click="ScanQRButton_Click"
+                                ToolTip="Scan QR code with webcam (Press F2 for quick access)"
+                                Margin="0,0,8,0"/>
+                        <Button x:Name="AddSackRiceButton" 
+                                Content="Add Sack Rice" 
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Width="140" Height="40" 
+                                Click="AddSackRiceButton_Click"
+                                Margin="0,0,8,0"/>
+                        <Button x:Name="AddBulkRiceButton" 
+                                Content="Add Bulk Rice" 
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Width="140" Height="40" 
+                                Click="AddBulkRiceButton_Click"
+                                Margin="0,0,8,0"/>
+                        <Button x:Name="ResetFormButton" 
+                                Content="Reset Form" 
+                                Style="{StaticResource DeleteButtonStyle}"
+                                Width="140" Height="40" 
+                                Click="ResetFormButton_Click"/>
+                    </StackPanel>
+
+                    <!-- Submit Button -->
+                    <Button x:Name="SubmitButton" 
+                            Style="{StaticResource PrimaryButtonStyle}" 
+                            Width="140" Height="40" 
+                            FontSize="14" FontWeight="SemiBold"
+                            Click="SubmitButton_Click"
+                            HorizontalAlignment="Center"
+                            Margin="0,8,0,0"
+                            Content="Submit Order"/>
+
+                    <!-- Error Message -->
+                    <TextBlock x:Name="SubmitErrorText" 
+                               Foreground="{StaticResource ErrorRed}" 
+                               FontWeight="Bold" 
+                               FontSize="14" 
+                               Visibility="Collapsed" 
+                               Margin="0,16,0,0"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Page>

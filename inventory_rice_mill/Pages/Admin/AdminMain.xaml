@@ -1,0 +1,466 @@
+﻿<Page x:Class="Millventory.Pages.Admin.AdminMain"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Millventory.Pages.Admin"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AdminMain">
+
+    <Border Style="{StaticResource PageContentContainer}" Background="{StaticResource LightBackground}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="400"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Main Content (User Management, etc.) -->
+                <Grid Grid.Row="1" Grid.ColumnSpan="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="400"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left Column - User Management -->
+                    <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                        <!-- Header & User Form Combined Section -->
+                        <Border Style="{StaticResource ModernCardStyle}">
+                            <StackPanel>
+                                <!-- Header Section -->
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                                    <TextBlock Text="👨‍💼" FontSize="24" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="User Management" 
+                                                   Style="{StaticResource SectionHeaderStyle}" 
+                                                   Margin="0,0,0,4"/>
+                                        <TextBlock Text="Manage system users and access permissions" 
+                                                   Style="{StaticResource BodyTextStyle}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                
+                                <!-- Divider -->
+                                <Border Height="1" Background="{StaticResource BorderLight}" Margin="0,0,0,20"/>
+                                
+                                <!-- User Form -->
+                                <TextBlock Text="User Registration Form" 
+                                           Style="{StaticResource SubsectionHeaderStyle}" 
+                                           Margin="0,0,0,16"/>
+
+                                <!-- Username and Password -->
+                                <Grid Margin="0,0,0,20">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Username -->
+                                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                        <TextBlock Text="Username" 
+                                                   FontFamily="{StaticResource PrimaryFont}"
+                                                   FontSize="13" FontWeight="SemiBold" 
+                                                   Foreground="{StaticResource TextDark}" 
+                                                   Margin="0,0,0,6"/>
+                                        <TextBox x:Name="UserName" 
+                                                 Style="{StaticResource ModernInputStyle}"
+                                                 Height="40"
+                                                 TextChanged="UserName_TextChanged"/>
+                                        <TextBlock x:Name="UserNameError" Foreground="Red" FontSize="12" TextWrapping="Wrap" MaxWidth="180"/>
+                                    </StackPanel>
+
+                                    <!-- Password -->
+                                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                        <TextBlock Text="Password" 
+                                                   FontFamily="{StaticResource PrimaryFont}"
+                                                   FontSize="13" FontWeight="SemiBold" 
+                                                   Foreground="{StaticResource TextDark}" 
+                                                   Margin="0,0,0,6"/>
+                                        <PasswordBox x:Name="PasswordBox" 
+                                                     Height="40"
+                                                     PasswordChanged="PasswordBox_PasswordChanged"/>
+                                        <TextBlock x:Name="PasswordError" Foreground="Red" FontSize="12" TextWrapping="Wrap" MaxWidth="180"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Confirm Password -->
+                                <StackPanel Margin="0,0,0,20">
+                                    <TextBlock Text="Confirm Password" 
+                                               FontFamily="{StaticResource PrimaryFont}"
+                                               FontSize="13" FontWeight="SemiBold" 
+                                               Foreground="{StaticResource TextDark}" 
+                                               Margin="0,0,0,6"/>
+                                    <PasswordBox x:Name="ConfirmPasswordBox" 
+                                                 Height="40"
+                                                 PasswordChanged="ConfirmPasswordBox_PasswordChanged"/>
+                                    <TextBlock x:Name="ConfirmPasswordError" Foreground="Red" FontSize="12" TextWrapping="Wrap" MaxWidth="180"/>
+                                </StackPanel>
+
+                                <!-- Name Fields -->
+                                <Grid Margin="0,0,0,20">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- First Name -->
+                                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                        <TextBlock Text="First Name" 
+                                                   FontFamily="{StaticResource PrimaryFont}"
+                                                   FontSize="13" FontWeight="SemiBold" 
+                                                   Foreground="{StaticResource TextDark}" 
+                                                   Margin="0,0,0,6"/>
+                                        <TextBox x:Name="FirstName" 
+                                                 Style="{StaticResource ModernInputStyle}"
+                                                 Height="40"
+                                                 TextChanged="FirstName_TextChanged"/>
+                                        <TextBlock x:Name="FirstNameError" Foreground="Red" FontSize="12" TextWrapping="Wrap" MaxWidth="180"/>
+                                    </StackPanel>
+
+                                    <!-- Last Name -->
+                                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                        <TextBlock Text="Last Name" 
+                                                   FontFamily="{StaticResource PrimaryFont}"
+                                                   FontSize="13" FontWeight="SemiBold" 
+                                                   Foreground="{StaticResource TextDark}" 
+                                                   Margin="0,0,0,6"/>
+                                        <TextBox x:Name="LastName" 
+                                                 Style="{StaticResource ModernInputStyle}"
+                                                 Height="40"
+                                                 TextChanged="LastName_TextChanged"/>
+                                        <TextBlock x:Name="LastNameError" Foreground="Red" FontSize="12" TextWrapping="Wrap" MaxWidth="180"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Middle Name and Gender -->
+                                <Grid Margin="0,0,0,20">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Middle Name -->
+                                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                        <TextBlock Text="Middle Name" 
+                                                   FontFamily="{StaticResource PrimaryFont}"
+                                                   FontSize="13" FontWeight="SemiBold" 
+                                                   Foreground="{StaticResource TextDark}" 
+                                                   Margin="0,0,0,6"/>
+                                        <TextBox x:Name="MiddleName" 
+                                                 Style="{StaticResource ModernInputStyle}"
+                                                 Height="40"
+                                                 TextChanged="MiddleName_TextChanged"/>
+                                        <TextBlock x:Name="MiddleNameError" Foreground="Red" FontSize="12" TextWrapping="Wrap" MaxWidth="180"/>
+                                    </StackPanel>
+
+                                    <!-- Gender -->
+                                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                        <TextBlock Text="Gender" 
+                                                   FontFamily="{StaticResource PrimaryFont}"
+                                                   FontSize="13" FontWeight="SemiBold" 
+                                                   Foreground="{StaticResource TextDark}" 
+                                                   Margin="0,0,0,6"/>
+                                        <ComboBox x:Name="GenderComboBox" 
+                                                  Style="{StaticResource ModernComboBoxStyle}"
+                                                  Height="40"/>
+                                        <TextBlock x:Name="GenderError" Foreground="Red" FontSize="12" TextWrapping="Wrap" MaxWidth="180"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Role Selection -->
+                                <StackPanel Margin="0,0,0,20">
+                                    <TextBlock Text="Role" 
+                                               FontFamily="{StaticResource PrimaryFont}"
+                                               FontSize="13" FontWeight="SemiBold" 
+                                               Foreground="{StaticResource TextDark}" 
+                                               Margin="0,0,0,6"/>
+                                    <ComboBox x:Name="RoleComboBox" Width="200" Height="40"/>
+                                    <TextBlock x:Name="RoleError" Foreground="Red" FontSize="12" TextWrapping="Wrap" MaxWidth="180"/>
+                                </StackPanel>
+
+                                <!-- Contact Information -->
+                                <Grid Margin="0,0,0,20">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Address -->
+                                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                        <TextBlock Text="Address" 
+                                                   FontFamily="{StaticResource PrimaryFont}"
+                                                   FontSize="13" FontWeight="SemiBold" 
+                                                   Foreground="{StaticResource TextDark}" 
+                                                   Margin="0,0,0,6"/>
+                                        <TextBox x:Name="Address" 
+                                                 Style="{StaticResource ModernInputStyle}"
+                                                 Height="40"
+                                                 TextChanged="Address_TextChanged"/>
+                                        <TextBlock x:Name="AddressError" Foreground="Red" FontSize="12" TextWrapping="Wrap" MaxWidth="180"/>
+                                    </StackPanel>
+
+                                    <!-- Contact No -->
+                                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                        <TextBlock Text="Contact No" 
+                                                   FontFamily="{StaticResource PrimaryFont}"
+                                                   FontSize="13" FontWeight="SemiBold" 
+                                                   Foreground="{StaticResource TextDark}" 
+                                                   Margin="0,0,0,6"/>
+                                        <TextBox x:Name="ContactNo" 
+                                                 Style="{StaticResource ModernInputStyle}"
+                                                 Height="40"
+                                                 TextChanged="ContactNo_TextChanged"/>
+                                        <TextBlock x:Name="ContactNoError" Foreground="Red" FontSize="12" TextWrapping="Wrap" MaxWidth="180"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Submit Button -->
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Button x:Name="ButtonSubmit" 
+                                            Content="Submit" 
+                                            Style="{StaticResource PrimaryButtonStyle}"
+                                            Width="120" Height="44" 
+                                            FontSize="16" FontWeight="SemiBold"
+                                            Click="ButtonSubmit_Click"
+                                            Margin="0,0,8,0"/>
+                                    <Button x:Name="ButtonCancel" 
+                                            Content="Cancel" 
+                                            Style="{StaticResource SecondaryButtonStyle}"
+                                            Width="80" Height="44" 
+                                            FontSize="16" FontWeight="SemiBold"
+                                            Click="ButtonCancel_Click"
+                                            Visibility="Collapsed"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <!-- Logout Button Below Form -->
+                        <Button x:Name="BtnLogoutAdmin" Content="Logout" Style="{StaticResource SecondaryButtonStyle}"
+                                Width="100" Height="36" HorizontalAlignment="Center" Margin="0,16,0,0"
+                                Click="BtnLogoutAdmin_Click"/>
+                    </StackPanel>
+
+                    <!-- Right Column - User List and Logs -->
+                    <StackPanel Grid.Column="1">
+
+                        <!-- User List -->
+                        <Border Style="{StaticResource ModernCardStyle}" Margin="0,0,0,24">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                    <TextBlock Text="👥" FontSize="20" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Registered Users" 
+                                               Style="{StaticResource SubsectionHeaderStyle}" 
+                                               Margin="0"/>
+                                </StackPanel>
+                                <DataGrid x:Name="UsersDataGrid"
+                                          Style="{StaticResource ModernDataGridStyle}"
+                                          AutoGenerateColumns="False"
+                                          Height="300"
+                                          HorizontalAlignment="Stretch"
+                                          VerticalAlignment="Stretch"
+                                          IsReadOnly="True">
+                                    <DataGrid.Resources>
+                                        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+                                        <Style TargetType="DataGridColumnHeader" 
+                                               BasedOn="{StaticResource ModernDataGridColumnHeaderStyle}"/>
+                                        <Style TargetType="DataGridCell" 
+                                               BasedOn="{StaticResource ModernDataGridCellStyle}"/>
+                                    </DataGrid.Resources>
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Username" Binding="{Binding UserName}" Width="*"/>
+                                        <DataGridTextColumn Header="First Name" Binding="{Binding FirstName}" Width="*"/>
+                                        <DataGridTextColumn Header="Last Name" Binding="{Binding LastName}" Width="*"/>
+                                        <DataGridTextColumn Header="Middle Name" Binding="{Binding MiddleName}" Width="*"/>
+                                        <DataGridTextColumn Header="Address" Binding="{Binding Address}" Width="*"/>
+                                        <DataGridTextColumn Header="Contact No" Binding="{Binding ContactNo}" Width="*"/>
+                                        <DataGridTextColumn Header="Gender" Binding="{Binding Gender}" Width="*"/>
+                                        <DataGridTextColumn Header="Role" Binding="{Binding RoleName}" Width="*"/>
+                                        <DataGridTemplateColumn Header="Actions" Width="150">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Button Content="✏️ Edit" Click="EditButton_Click" 
+                                                                Style="{StaticResource SecondaryButtonStyle}" 
+                                                                Width="70" Height="28" FontSize="11" Margin="0,0,4,0"/>
+                                                        <Button Content="🗑️ Delete" Click="DeleteButton_Click" 
+                                                                Style="{StaticResource DangerActionButtonStyle}" 
+                                                                Width="70" Height="28" FontSize="11"
+                                                                Visibility="{Binding CanDelete, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <StackPanel x:Name="UsersPaginationPanel" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,0">
+                                    <Button x:Name="UsersPrevPageButton" Content="Previous" Width="80" Height="32" Margin="4" Click="UsersPrevPageButton_Click" Style="{StaticResource SecondaryButtonStyle}"/>
+                                    <TextBlock x:Name="UsersPageInfoText" VerticalAlignment="Center" FontSize="14" FontFamily="{StaticResource PrimaryFont}" Margin="8,0"/>
+                                    <Button x:Name="UsersNextPageButton" Content="Next" Width="80" Height="32" Margin="4" Click="UsersNextPageButton_Click" Style="{StaticResource SecondaryButtonStyle}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Logs DataGrid -->
+                        <Border Style="{StaticResource ModernCardStyle}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                    <TextBlock Text="📋" FontSize="20" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="System Activity Logs" 
+                                               Style="{StaticResource SubsectionHeaderStyle}" 
+                                               Margin="0"/>
+                                </StackPanel>
+                                
+                                <!-- View System Logs Button -->
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                    <Button x:Name="ViewLogsButton" 
+                                            Content="📊 View System Logs" 
+                                            Style="{StaticResource PrimaryButtonStyle}"
+                                            Width="180" Height="40" 
+                                            Click="ViewLogsButton_Click"
+                                            FontSize="14" FontWeight="SemiBold"/>
+                                </StackPanel>
+                                
+                                <!-- Enhanced Filter Controls -->
+                                <Border Background="#F8F9FA" CornerRadius="8" Padding="16" Margin="0,0,0,16">
+                                    <StackPanel>
+                                        <TextBlock Text="🔍 Filter Logs" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,12" Foreground="#495057"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" MinWidth="220"/>
+                                                <ColumnDefinition Width="*" MinWidth="160"/>
+                                                <ColumnDefinition Width="*" MinWidth="160"/>
+                                                <ColumnDefinition Width="Auto" MinWidth="180"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            
+                                            <!-- Date Range Filter -->
+                                            <StackPanel Grid.Column="0" Grid.Row="0" Margin="0,0,12,0">
+                                                <TextBlock Text="Date Range:" FontSize="12" Margin="0,0,0,4" Foreground="#6C757D"/>
+                                                <!-- Responsive Date Range Layout - Horizontal for better space -->
+                                                <StackPanel x:Name="DateRangeContainer" Orientation="Horizontal">
+                                                    <!-- Start Date -->
+                                                    <DatePicker x:Name="LogsStartDate" Width="140" Height="28" FontSize="12" 
+                                                               Margin="0,0,4,0"/>
+                                                    <!-- Separator -->
+                                                    <TextBlock Text="to" VerticalAlignment="Center" FontSize="12" 
+                                                               Margin="4,0" Foreground="#6C757D"/>
+                                                    <!-- End Date -->
+                                                    <DatePicker x:Name="LogsEndDate" Width="140" Height="28" FontSize="12" 
+                                                               Margin="4,0,0,0"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                            
+                                            <!-- Username Filter -->
+                                            <StackPanel Grid.Column="1" Grid.Row="0" Margin="0,0,12,0">
+                                                <TextBlock Text="Username:" FontSize="12" Margin="0,0,0,4" Foreground="#6C757D"/>
+                                                <TextBox x:Name="LogsUsernameFilter" Height="28" FontSize="12" 
+                                                         ToolTip="Enter username to filter logs" HorizontalAlignment="Stretch"/>
+                                            </StackPanel>
+                                            
+                                            <!-- Action Type Filter -->
+                                            <StackPanel Grid.Column="2" Grid.Row="0" Margin="0,0,12,0">
+                                                <TextBlock Text="Action Type:" FontSize="12" Margin="0,0,0,4" Foreground="#6C757D"/>
+                                                <ComboBox x:Name="LogsActionFilter" Height="28" FontSize="12"
+                                                          ToolTip="Select action type to filter" HorizontalAlignment="Stretch">
+                                                    <ComboBoxItem Content="All Actions" IsSelected="True"/>
+                                                    <ComboBoxItem Content="Login"/>
+                                                    <ComboBoxItem Content="Logout"/>
+                                                    <ComboBoxItem Content="Edit Rice"/>
+                                                    <ComboBoxItem Content="Edit Palay"/>
+                                                    <ComboBoxItem Content="Edit Milling"/>
+                                                    <ComboBoxItem Content="Edit Price (Bulk)"/>
+                                                    <ComboBoxItem Content="Edit Price (Sack)"/>
+                                                    <ComboBoxItem Content="Add Price (Bulk)"/>
+                                                    <ComboBoxItem Content="Add Price (Sack)"/>
+                                                    <ComboBoxItem Content="Add Sale"/>
+                                                    <ComboBoxItem Content="Role Permissions Updated"/>
+                                                    <ComboBoxItem Content="User Management"/>
+                                                </ComboBox>
+                                            </StackPanel>
+                                            
+                                            <!-- Filter Buttons -->
+                                            <StackPanel Grid.Column="3" Grid.Row="0" VerticalAlignment="Bottom">
+                                                <Button x:Name="LogsApplyFilterButton" Content="Apply Filter" MinWidth="100" Height="28" 
+                                                        Style="{StaticResource PrimaryButtonStyle}" FontSize="12" Click="LogsApplyFilter_Click"/>
+                                                <Button x:Name="LogsResetFilterButton" Content="🔄 Reset" MinWidth="100" Height="28" 
+                                                        Style="{StaticResource SecondaryButtonStyle}" FontSize="12" Click="LogsResetFilter_Click"
+                                                        ToolTip="Clear all filters and reset to default view" Margin="0,8,0,0"/>
+                                                <Button x:Name="LogsExportButton" Content="📊 Export CSV" MinWidth="100" Height="28" 
+                                                        Style="{StaticResource SecondaryButtonStyle}" FontSize="12" Click="LogsExportCSV_Click"
+                                                        ToolTip="Export filtered logs to CSV file" Margin="0,8,0,0"/>
+                                            </StackPanel>
+                                            
+                                            <!-- Quick Date Presets -->
+                                            <StackPanel Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="4" Orientation="Horizontal" Margin="0,12,0,0">
+                                                <TextBlock Text="Quick Filters:" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="#6C757D"/>
+                                                <Button Content="Today" Width="60" Height="24" Style="{StaticResource SecondaryButtonStyle}" FontSize="11" Margin="0,0,4,0" Click="LogsQuickFilter_Click" Tag="today"/>
+                                                <Button Content="This Week" Width="70" Height="24" Style="{StaticResource SecondaryButtonStyle}" FontSize="11" Margin="0,0,4,0" Click="LogsQuickFilter_Click" Tag="week"/>
+                                                <Button Content="This Month" Width="80" Height="24" Style="{StaticResource SecondaryButtonStyle}" FontSize="11" Margin="0,0,4,0" Click="LogsQuickFilter_Click" Tag="month"/>
+                                                <Button Content="Last 7 Days" Width="80" Height="24" Style="{StaticResource SecondaryButtonStyle}" FontSize="11" Margin="0,0,4,0" Click="LogsQuickFilter_Click" Tag="7days"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                                
+                                <!-- Enhanced Logs DataGrid with Proper Scrolling -->
+                                    <DataGrid x:Name="LogsDataGrid" 
+                                              Style="{StaticResource ModernDataGridStyle}"
+                                              AutoGenerateColumns="False" 
+                                              Visibility="Collapsed"
+                                          HorizontalScrollBarVisibility="Disabled"
+                                              VerticalScrollBarVisibility="Auto"
+                                              MaxHeight="500"
+                                              MinHeight="300"
+                                          HorizontalAlignment="Stretch"
+                                          Width="Auto">
+                                        <DataGrid.Resources>
+                                            <Style TargetType="DataGridColumnHeader" 
+                                                   BasedOn="{StaticResource ModernDataGridColumnHeaderStyle}"/>
+                                            <Style TargetType="DataGridCell" 
+                                                   BasedOn="{StaticResource ModernDataGridCellStyle}"/>
+                                        </DataGrid.Resources>
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Username" Binding="{Binding UserName}" Width="100" MinWidth="80"/>
+                                            <DataGridTextColumn Header="Action" Binding="{Binding Action}" Width="140" MinWidth="100"/>
+                                            <DataGridTextColumn Header="Timestamp" Binding="{Binding Timestamp}" Width="160" MinWidth="140"/>
+                                            <DataGridTextColumn Header="Details" Binding="{Binding Details}" Width="*" MinWidth="200">
+                                                <DataGridTextColumn.ElementStyle>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="TextWrapping" Value="Wrap"/>
+                                                        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                                        <Setter Property="MaxWidth" Value="400"/>
+                                                        <Setter Property="ToolTip" Value="{Binding Details}"/>
+                                                    </Style>
+                                                </DataGridTextColumn.ElementStyle>
+                                            </DataGridTextColumn>
+                                            <DataGridTemplateColumn Header="Actions" Width="90" MinWidth="80">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button Content="👁️ View" Click="ViewLogDetails_Click" Style="{StaticResource ActionButtonStyle}" 
+                                                                Tag="{Binding}" Width="75" Height="24" FontSize="11" ToolTip="View full details"/>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                
+                                <!-- Pagination Controls -->
+                                <StackPanel x:Name="LogsPaginationPanel" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,0" Visibility="Collapsed">
+                                    <Button x:Name="LogsPrevPageButton" Content="Previous" Width="80" Height="32" Margin="4" Click="LogsPrevPageButton_Click" Style="{StaticResource SecondaryButtonStyle}"/>
+                                    <TextBlock x:Name="LogsPageInfoText" VerticalAlignment="Center" FontSize="14" FontFamily="{StaticResource PrimaryFont}" Margin="8,0"/>
+                                    <Button x:Name="LogsNextPageButton" Content="Next" Width="80" Height="32" Margin="4" Click="LogsNextPageButton_Click" Style="{StaticResource SecondaryButtonStyle}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </ScrollViewer>
+    </Border>
+</Page>

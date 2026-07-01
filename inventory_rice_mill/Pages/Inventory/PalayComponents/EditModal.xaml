@@ -1,0 +1,102 @@
+﻿<Window x:Class="inventory_rice_mill.Pages.Inventory.PalayComponents.EditModal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:local="clr-namespace:inventory_rice_mill.Pages.Inventory.PalayComponents"
+        Title="Edit Palay Entry" Height="700" Width="600" WindowStartupLocation="CenterOwner" 
+        ResizeMode="CanResize" WindowStyle="SingleBorderWindow" Background="#F5F7FA"
+        MinHeight="600" MinWidth="500">
+    <Grid>
+        <Border Background="White" CornerRadius="14" Padding="24" Margin="16">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="16" ShadowDepth="0" Opacity="0.18"/>
+            </Border.Effect>
+            <DockPanel LastChildFill="True">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" 
+                              DockPanel.Dock="Top" MaxHeight="500">
+                    <StackPanel>
+                        <TextBlock Text="Edit Palay Entry" FontSize="22" FontWeight="Bold" Margin="0,0,0,18" Foreground="#222"/>
+                        <Separator Margin="0,0,0,18"/>
+                        <!-- ID Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="ID:" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="Id" Width="200" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <!-- Date Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Date:" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <DatePicker x:Name="date" Width="200" Height="32" FontSize="15"/>
+                        </StackPanel>
+                        <!-- Name Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Name:" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="name" Width="200" Height="32" FontSize="15"/>
+                        </StackPanel>
+                        <!-- Contact Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Contact No.:" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="contactNo" Width="200" Height="32" FontSize="15"/>
+                        </StackPanel>
+                        <!-- Address Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Address:" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="address" Width="200" Height="32" FontSize="15"/>
+                        </StackPanel>
+                        <!-- Type Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Type:" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <ComboBox x:Name="type" Width="200" Height="32" FontSize="15">
+                                <ComboBoxItem Content="Inbred" />
+                                <ComboBoxItem Content="Hybrid" />
+                            </ComboBox>
+                        </StackPanel>
+                        <!-- Variety Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Variety:" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <ComboBox x:Name="AutoCompleteBox" Width="200" Height="32" FontSize="15" IsEditable="True" StaysOpenOnEdit="True" DisplayMemberPath="Name" PreviewKeyUp="HandleAutoComplete"/>
+                        </StackPanel>
+                        <!-- Moisture Content Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Moisture (%):" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="moistureContent" Width="200" Height="32" FontSize="15"/>
+                        </StackPanel>
+                        <!-- Quantity Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Quantity (sacks):" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="quantity" Width="200" Height="32" FontSize="15"/>
+                        </StackPanel>
+                        <!-- Total Weight Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Total Weight (kg):" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="totalWeight" Width="200" Height="32" FontSize="15" TextChanged="TotalWeightChanged"/>
+                        </StackPanel>
+                        <!-- Total Weight in Metric Tons Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Total Weight (metric tons):" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="totalWeightTons" Width="200" Height="32" FontSize="15" TextChanged="TotalWeightTonsChanged"/>
+                        </StackPanel>
+                        <!-- Price Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Price per kg:" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="price" Width="200" Height="32" FontSize="15"/>
+                        </StackPanel>
+                        <!-- Total Price Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                            <TextBlock Text="Total Price:" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="totalPrice" Width="200" Height="32" FontSize="15"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+                <Border DockPanel.Dock="Bottom" Background="White" Padding="0,16,0,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Submit" Width="110" Height="38" Margin="0,0,10,0" 
+                                Style="{StaticResource PrimaryButtonStyle}" Click="Button_Submit"/>
+                        <Button Content="Close" Width="90" Height="38" 
+                                Style="{StaticResource SecondaryButtonStyle}" Click="CloseBtn"/>
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

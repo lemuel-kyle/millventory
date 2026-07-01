@@ -1,0 +1,82 @@
+﻿<Page x:Class="inventory_rice_mill.Pages.Inventory.RiceComponents.ViewModal"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:inventory_rice_mill.Pages.Inventory.RiceComponents"
+      Title="ViewModal">
+
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Border Background="White" CornerRadius="10" BorderThickness="10" BorderBrush="#FFB9B9B9">
+                <StackPanel Margin="20">
+                    <TextBlock Text="View" FontSize="25" HorizontalAlignment="Center"/>
+
+                    <!-- Date Row -->
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Date" VerticalAlignment="Center" Grid.Column="0"/>
+                        <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1">
+                            <TextBlock x:Name="date" Width="200"/>
+                        </Border>
+                    </Grid>
+
+                    <!-- Type Row -->
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Type" VerticalAlignment="Center" Grid.Column="0"/>
+                        <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1">
+                            <TextBlock x:Name="type" Width="200" Grid.Column="1"/>
+                        </Border>
+                    </Grid>
+
+                    <!-- Variants Content Row -->
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Variety" VerticalAlignment="Center" Grid.Column="0"/>
+                        <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1">
+                            <TextBlock x:Name="variants" Width="200" Grid.Column="1"/>
+                        </Border>
+                    </Grid>
+
+
+                    <!-- Quantity Row -->
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Quantity" VerticalAlignment="Center" Grid.Column="0"/>
+                        <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1">
+                            <TextBlock x:Name="quantity" Width="200" Grid.Column="1"/>
+                        </Border>
+                    </Grid>
+
+                    <!-- Total Weight Row -->
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Total Weight" VerticalAlignment="Center" Grid.Column="0"/>
+                        <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1">
+                            <TextBlock x:Name="totalWeight" Width="200" Grid.Column="1"/>
+                        </Border>
+                    </Grid>
+
+
+                    <Button Content="Close" Margin="0,10,0,0" HorizontalAlignment="Center" Click="CloseBtn"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Page>

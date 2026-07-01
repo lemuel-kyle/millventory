@@ -1,0 +1,140 @@
+﻿<Page x:Class="inventory_rice_mill.Pages.Inventory.PalayComponents.ViewModal"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:inventory_rice_mill.Pages.Inventory.PalayComponents"
+      Title="ViewModal">
+
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Border Background="White" CornerRadius="10" BorderThickness="10" BorderBrush="#FFB9B9B9">
+                <StackPanel Margin="20">
+                    <TextBlock Text="View" FontSize="25" HorizontalAlignment="Center"/>
+
+                    <!-- Date Row -->
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Date" VerticalAlignment="Center" Grid.Column="0"/>
+                        <Border Width="200" Grid.Column="1" BorderThickness="1" BorderBrush="Black">
+                            <TextBlock x:Name="date" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Name Row -->
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Name" VerticalAlignment="Center" Grid.Column="0"/>
+                        <Border Width="200" Grid.Column="1" BorderThickness="1" BorderBrush="Black">
+                            <TextBlock x:Name="name" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Contact Row -->
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Contact No." VerticalAlignment="Center" Grid.Column="0"/>
+                        <Border Width="200" Grid.Column="1" BorderThickness="1" BorderBrush="Black">
+                            <TextBlock x:Name="contactNo" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Address Row -->
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Address" VerticalAlignment="Center" Grid.Column="0"/>
+                        <Border Width="200" Grid.Column="1" BorderThickness="1" BorderBrush="Black">
+                            <TextBlock x:Name="address" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Type Row -->
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Type" VerticalAlignment="Center" Grid.Column="0"/>
+                        <Border Width="200" Grid.Column="1" BorderThickness="1" BorderBrush="Black">
+                            <TextBlock x:Name="type" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Variety Content Row -->
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Variety" VerticalAlignment="Center" Grid.Column="0"/>
+                        <Border Width="200" Grid.Column="1" BorderThickness="1" BorderBrush="Black">
+                            <TextBlock x:Name="variety" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Moisture Content Row -->
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Moisture Content" VerticalAlignment="Center" Grid.Column="0"/>
+                        <Border Width="200" Grid.Column="1" BorderThickness="1" BorderBrush="Black">
+                            <TextBlock x:Name="moistureContent" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Quantity Row -->
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Quantity" VerticalAlignment="Center" Grid.Column="0"/>
+                        <Border Width="200" Grid.Column="1" BorderThickness="1" BorderBrush="Black">
+                            <TextBlock x:Name="quantity" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Total Weight Row -->
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Total Weight" VerticalAlignment="Center" Grid.Column="0"/>
+                        <Border Width="200" Grid.Column="1" BorderThickness="1" BorderBrush="Black">
+                            <TextBlock x:Name="totalWeight" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Price Row -->
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Price" VerticalAlignment="Center" Grid.Column="0"/>
+                        <Border Width="200" Grid.Column="1" BorderThickness="1" BorderBrush="Black">
+                            <TextBlock x:Name="price" />
+                        </Border>
+                    </Grid>
+
+                    <Button Content="Close" Margin="0,10,0,0" HorizontalAlignment="Center" Click="CloseBtn"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Page>

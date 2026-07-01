@@ -1,0 +1,116 @@
+﻿<Window x:Class="inventory_rice_mill.Pages.Inventory.RiceComponents.EditModal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:local="clr-namespace:inventory_rice_mill.Pages.Inventory.RiceComponents"
+        Title="Edit Rice Entry" Height="700" Width="750" WindowStartupLocation="CenterOwner" 
+        ResizeMode="CanResize" WindowStyle="SingleBorderWindow" Background="#F5F7FA"
+        MinHeight="600" MinWidth="600">
+    <Grid>
+        <Border Background="White" CornerRadius="14" Padding="24" Margin="16">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="16" ShadowDepth="0" Opacity="0.18"/>
+            </Border.Effect>
+            <DockPanel LastChildFill="True">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" 
+                              DockPanel.Dock="Top" MaxHeight="500">
+                    <StackPanel>
+                        <TextBlock Text="Edit Rice Entry" FontSize="22" FontWeight="Bold" Margin="0,0,0,18" Foreground="#222"/>
+                        <Separator Margin="0,0,0,18"/>
+                        <!-- ID Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="ID:" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="Id" Width="200" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <!-- Date Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Date:" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <DatePicker x:Name="date" Width="200" Height="32" FontSize="15"/>
+                        </StackPanel>
+                        <!-- Type Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Type:" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <ComboBox x:Name="type" Width="200" Height="32" FontSize="15">
+                                <ComboBoxItem Content="Inbred" />
+                                <ComboBoxItem Content="Hybrid" />
+                            </ComboBox>
+                        </StackPanel>
+                        <!-- Grain Length Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Grain Length:" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <ComboBox x:Name="grainLength" Width="200" Height="32" FontSize="15">
+                                <ComboBoxItem Content="Short" />
+                                <ComboBoxItem Content="Medium" />
+                                <ComboBoxItem Content="Long" />
+                            </ComboBox>
+                        </StackPanel>
+                        <!-- Variety Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Variety:" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <ComboBox x:Name="variants" Width="200" Height="32" FontSize="15" IsEditable="True" StaysOpenOnEdit="True" DisplayMemberPath="Name" PreviewKeyUp="HandleAutoComplete"/>
+                        </StackPanel>
+                        <!-- Rice Sack Name (Brand) Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Rice Sack Name:" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="riceSackName" Width="200" Height="32" FontSize="15"/>
+                        </StackPanel>
+                        <!-- Palay Quantity Milled (input) Row - Only for Milled Rice -->
+                        <StackPanel x:Name="millingPanel" Orientation="Horizontal" Margin="0,0,0,12" Visibility="Collapsed">
+                            <TextBlock Text="Palay Quantity Milled (input):" Width="180" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="palayQuantityMilled" Width="160" Height="32" FontSize="15"/>
+                        </StackPanel>
+                        <!-- Palay Input Weight (kg) Row - Only for Milled Rice -->
+                        <StackPanel x:Name="millingPanel2" Orientation="Horizontal" Margin="0,0,0,12" Visibility="Collapsed">
+                            <TextBlock Text="Palay Input Weight (kg):" Width="180" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="palayInputWeight" Width="160" Height="32" FontSize="15"/>
+                        </StackPanel>
+                        <!-- Quantity Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Quantity (sacks):" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="quantity" Width="200" Height="32" FontSize="15" TextChanged="RecalculateOutputWeight"/>
+                        </StackPanel>
+                        <!-- Weight per Sack Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="Weight per Sack (kg):" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <ComboBox x:Name="weightPerSackComboBox" Width="120" Height="32" FontSize="15" SelectionChanged="WeightPerSackComboBox_SelectionChanged">
+                                <ComboBoxItem Content="5"/>
+                                <ComboBoxItem Content="10"/>
+                                <ComboBoxItem Content="15"/>
+                                <ComboBoxItem Content="25"/>
+                                <ComboBoxItem Content="50"/>
+                                <ComboBoxItem Content="Custom..."/>
+                            </ComboBox>
+                            <TextBox x:Name="customWeightPerSack" Width="70" Height="32" FontSize="15" Margin="8,0,0,0" Visibility="Collapsed" TextChanged="RecalculateOutputWeight"/>
+                        </StackPanel>
+                        <!-- Loose Rice (kg) Row - Only for Milled Rice -->
+                        <StackPanel x:Name="millingPanel3" Orientation="Horizontal" Margin="0,0,0,12" Visibility="Collapsed">
+                            <TextBlock Text="Loose Rice (kg):" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="looseRiceKg" Width="200" Height="32" FontSize="15" TextChanged="RecalculateOutputWeight"/>
+                        </StackPanel>
+                        <!-- Price Fields: Only for Purchased Rice -->
+                        <StackPanel x:Name="pricePanel" Orientation="Horizontal" Margin="0,0,0,12" Visibility="Collapsed">
+                            <TextBlock Text="Price per kg (₱):" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="pricePerKg" Width="140" Height="32" FontSize="15"/>
+                            <TextBlock Text="Total Price (₱):" Width="120" Margin="16,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="totalPrice" Width="160" Height="32" FontSize="15"/>
+                        </StackPanel>
+                        <!-- Total Output Weight Row -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                            <TextBlock Text="Total Output Weight (kg):" Width="140" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBox x:Name="totalOutputWeight" Width="200" Height="32" FontSize="15" IsReadOnly="True" Background="#FFEFEFEF"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+                <Border DockPanel.Dock="Bottom" Background="White" Padding="0,16,0,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Submit" Width="110" Height="38" Margin="0,0,10,0" 
+                                Style="{StaticResource PrimaryButtonStyle}" Click="Button_Submit"/>
+                        <Button Content="Close" Width="90" Height="38" 
+                                Style="{StaticResource SecondaryButtonStyle}" Click="CloseBtn"/>
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
